@@ -24,26 +24,26 @@ make mockstack/clean
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 0.12 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 3.75.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 3.75.0 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_canonical_user_id.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/canonical_user_id) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_acl"></a> [acl](#input\_acl) | The canned ACL the bucket will use | `string` | `null` | no |
 | <a name="input_bucket"></a> [bucket](#input\_bucket) | The name of the bucket | `string` | `null` | no |
 | <a name="input_cors_configuration"></a> [cors\_configuration](#input\_cors\_configuration) | Schema object of CORS configurations for the S3 bucket | <pre>object({<br/>    cors_rules = list(object({                # (Required) Set of origins and methods (cross-origin access that you want to allow). You can configure up to 100 rules.<br/>      allowed_methods = set(string)           # (Required) Set of HTTP methods that you allow the origin to execute. Valid values are GET, PUT, HEAD, POST, and DELETE.<br/>      allowed_origins = set(string)           # (Required) Set of origins you want customers to be able to access the bucket from.<br/>      allowed_headers = optional(set(string)) # (Optional) Set of Headers that are specified in the Access-Control-Request-Headers header.<br/>      expose_headers  = optional(set(string)) # (Optional) Set of headers in the response that you want customers to be able to access from their applications (for example, from a JavaScript XMLHttpRequest object).<br/>      id              = optional(string)      # (Optional) Unique identifier for the rule. The value cannot be longer than 255 characters.<br/>      max_age_seconds = optional(number)      # (Optional) The time in seconds that your browser is to cache the preflight response for the specified resource.<br/>    }))<br/>  })</pre> | `null` | no |
@@ -66,7 +66,7 @@ make mockstack/clean
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_bucket"></a> [bucket](#output\_bucket) | AWS S3 Bucket object |
 | <a name="output_notification"></a> [notification](#output\_notification) | Object containing the AWS S3 Bucket notification configuration |
 | <a name="output_public_access_block"></a> [public\_access\_block](#output\_public\_access\_block) | Object containing the AWS S3 Bucket public access block configuration |
